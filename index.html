@@ -2,319 +2,464 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SeoulSpend - Catatan Liburan Korea</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
       --primary: #FF6B6B;
       --primary-dark: #EE5253;
-      --bg: #F7F8FA;
+      --bg: #F7F9FC;
       --card: #FFFFFF;
       --text: #2D3436;
       --text-muted: #636E72;
       --border: #DFE6E9;
-      --shadow: 0 4px 12px rgba(0,0,0,0.06);
-      --radius: 16px;
+      --success: #00B894;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 0 0 85px 0;
-      line-height: 1.5;
+      padding: 16px;
+      padding-bottom: 48px;
     }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
     header {
-      background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: white;
-      padding: 24px 20px 32px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
+      padding: 20px;
+      border-radius: 16px;
       box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      text-align: center;
     }
-    header h1 { margin: 0; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
-    .container { max-width: 600px; margin: -20px auto 0; padding: 0 16px; }
-    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
     .card {
       background: var(--card);
-      border-radius: var(--radius);
+      border-radius: 14px;
       padding: 16px;
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
-    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
-    .stat-val-krw { font-size: 20px; font-weight: 800; color: var(--primary-dark); margin-top: 4px; }
-    .stat-val-idr { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .summary-box {
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .summary-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .summary-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .summary-value.idr {
+      color: var(--primary-dark);
+    }
+
     .rate-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #FFF3F3; padding: 10px 14px; border-radius: 12px;
-      border: 1px solid #FFD8D8; margin-bottom: 16px; font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
+
     .rate-bar input {
-      width: 75px; padding: 4px 8px; border: 1px solid var(--primary);
-      border-radius: 8px; font-weight: 700; text-align: right; font-size: 13px;
+      width: 80px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: right;
+      font-weight: 600;
     }
-    h2 { font-size: 16px; margin: 0 0 12px; font-weight: 700; }
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+
+    h2 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
     input, select {
-      width: 100%; padding: 11px 12px; border: 1px solid var(--border);
-      border-radius: 12px; font-size: 15px; background: #FAFAFA; color: var(--text);
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
     }
-    input:focus, select:focus { outline: none; border-color: var(--primary); background: #FFF; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    button.btn-primary {
-      width: 100%; background: var(--primary); color: white; border: none;
-      padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 700;
-      cursor: pointer; margin-top: 4px; transition: background 0.2s;
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
     }
-    button.btn-primary:active { background: var(--primary-dark); }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      padding: 8px;
+      margin-top: 8px;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      height: 200px;
+      width: 100%;
+    }
+
+    .tx-list {
+      list-style: none;
+    }
+
     .tx-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 0; border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
     }
-    .tx-item:last-child { border-bottom: none; }
-    .tx-info { display: flex; flex-direction: column; gap: 2px; }
-    .tx-title { font-weight: 700; font-size: 15px; }
-    .tx-meta { font-size: 12px; color: var(--text-muted); }
-    .tx-amount { text-align: right; }
-    .tx-krw { font-weight: 700; font-size: 15px; color: var(--text); }
-    .tx-idr { font-size: 12px; color: var(--text-muted); }
-    .btn-del {
-      background: none; border: none; color: #B2BEC3; font-size: 18px;
-      padding: 4px 8px; cursor: pointer; margin-left: 6px;
+
+    .tx-item:last-child {
+      border-bottom: none;
     }
-    .btn-del:hover { color: var(--primary-dark); }
-    .chart-wrap { position: relative; height: 220px; width: 100%; }
-    .empty-state { text-align: center; color: var(--text-muted); padding: 24px 0; font-size: 14px; }
-    .toolbar { display: flex; gap: 8px; margin-top: 8px; }
-    .btn-sec {
-      flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border);
-      background: #FFF; font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer;
+
+    .tx-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tx-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .tx-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tx-amount {
+      text-align: right;
+    }
+
+    .tx-krw {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .tx-idr {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #B2BEC3;
+      font-size: 1.1rem;
+      margin-left: 10px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .delete-btn:hover {
+      color: var(--primary-dark);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 20px 0;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>🇰🇷 SeoulSpend</h1>
+      <p>Catatan Pengeluaran Liburan Korea</p>
+    </header>
 
-<header>
-  <h1>🇰🇷 SeoulSpend</h1>
-  <p>Catatan Pengeluaran Liburan Korea Selatan</p>
-</header>
-
-<div class="container">
-  <div class="summary-grid">
-    <div class="card" style="margin-bottom:0">
-      <div class="stat-label">Total Pengeluaran</div>
-      <div class="stat-val-krw" id="totalKrw">₩0</div>
-      <div class="stat-val-idr" id="totalIdr">Rp 0</div>
-    </div>
-    <div class="card" style="margin-bottom:0">
-      <div class="stat-label">Sisa Budget</div>
-      <div class="stat-val-krw" id="remKrw" style="color:#00B894">₩0</div>
-      <div class="stat-val-idr" id="remIdr">Rp 0</div>
-    </div>
-  </div>
-
-  <div class="rate-bar">
-    <span>💱 Kurs: <strong>1 KRW</strong> =</span>
-    <div>
-      Rp <input type="number" id="exchangeRate" value="11.5" step="0.1" onchange="updateSettings()">
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Tambah Pengeluaran</h2>
-    <form id="expenseForm" onsubmit="addExpense(event)">
-      <div class="form-group">
-        <label>Keterangan</label>
-        <input type="text" id="desc" placeholder="Contoh: Tteokbokki Myeongdong, T-Money" required>
+    <div class="card">
+      <div class="summary-grid">
+        <div class="summary-box">
+          <div class="summary-label">Total Won (KRW)</div>
+          <div class="summary-value" id="totalKrw">₩ 0</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Estimasi Rupiah</div>
+          <div class="summary-value idr" id="totalIdr">Rp 0</div>
+        </div>
       </div>
-      <div class="row">
+      <div class="rate-bar">
+        <span>Kurs 1 KRW ke IDR:</span>
+        <div>
+          Rp <input type="number" id="exchangeRate" value="11.5" step="0.1" onchange="updateRate()">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tambah Pengeluaran</h2>
+      <form id="expenseForm">
         <div class="form-group">
-          <label>Nominal (KRW ₩)</label>
-          <input type="number" id="amount" placeholder="15000" min="1" required>
+          <label for="itemName">Keterangan / Nama Item</label>
+          <input type="text" id="itemName" placeholder="Contoh: T-Money, Tteokbokki, Olive Young" required>
         </div>
         <div class="form-group">
-          <label>Kategori</label>
-          <select id="category">
-            <option value="🍜 Makanan">🍜 Makanan</option>
-            <option value="🚇 Transportasi">🚇 Transportasi</option>
-            <option value="🛍️ Belanja">🛍️ Belanja</option>
-            <option value="🎟️ Wisata">🎟️ Wisata</option>
-            <option value="🏨 Akomodasi">🏨 Akomodasi</option>
-            <option value="📦 Lainnya">📦 Lainnya</option>
+          <label for="itemAmount">Nominal (KRW)</label>
+          <input type="number" id="itemAmount" placeholder="Contoh: 15000" min="1" required>
+        </div>
+        <div class="form-group">
+          <label for="itemCategory">Kategori</label>
+          <select id="itemCategory">
+            <option value="Makanan & Kafe">🍜 Makanan & Kafe</option>
+            <option value="Transportasi">🚇 Transportasi (T-Money/KTX)</option>
+            <option value="Belanja & Skincare">🛍️ Belanja & Skincare</option>
+            <option value="Tiket Wisata">🎟️ Tiket Wisata</option>
+            <option value="Lainnya">📦 Lainnya</option>
           </select>
         </div>
+        <button type="submit" class="btn">+ Simpan Catatan</button>
+      </form>
+    </div>
+
+    <div class="card" id="chartCard" style="display: none;">
+      <h2>Ringkasan Kategori</h2>
+      <div class="chart-wrapper">
+        <canvas id="categoryChart"></canvas>
       </div>
-      <div class="row">
-        <div class="form-group">
-          <label>Tanggal</label>
-          <input type="date" id="date" required>
-        </div>
-        <div class="form-group">
-          <label>Metode Bayar</label>
-          <select id="payment">
-            <option value="Card / WOWPASS">💳 Card / WOWPASS</option>
-            <option value="Cash KRW">💵 Cash KRW</option>
-            <option value="T-Money">🚌 T-Money</option>
-          </select>
-        </div>
-      </div>
-      <button type="submit" class="btn-primary">+ Simpan Pengeluaran</button>
-    </form>
-  </div>
+    </div>
 
-  <div class="card">
-    <h2>Ringkasan Kategori</h2>
-    <div class="chart-wrap">
-      <canvas id="categoryChart"></canvas>
+    <div class="card">
+      <h2>Riwayat Transaksi</h2>
+      <ul class="tx-list" id="txList"></ul>
+      <button class="btn btn-secondary" id="clearAllBtn" onclick="clearAll()" style="display: none;">Hapus Semua Catatan</button>
     </div>
   </div>
 
-  <div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <h2 style="margin:0">Riwayat Transaksi</h2>
-      <button class="btn-sec" style="flex:none; padding:5px 10px;" onclick="setBudget()">🎯 Atur Budget</button>
-    </div>
-    <div id="txList"></div>
-    <div class="toolbar">
-      <button class="btn-sec" onclick="exportCSV()">📥 Export CSV</button>
-      <button class="btn-sec" style="color:#D63031" onclick="clearAll()">🗑️ Reset Data</button>
-    </div>
-  </div>
-</div>
+  <script>
+    let transactions = JSON.parse(localStorage.getItem('seoulspend_tx')) || [];
+    let rate = parseFloat(localStorage.getItem('seoulspend_rate')) || 11.5;
+    let chartInstance = null;
 
-<script>
-  let expenses = JSON.parse(localStorage.getItem('seoulspend_tx')) || [];
-  let rate = parseFloat(localStorage.getItem('seoulspend_rate')) || 11.5;
-  let budgetKrw = parseFloat(localStorage.getItem('seoulspend_budget')) || 1000000;
-  let chartInstance = null;
+    document.getElementById('exchangeRate').value = rate;
 
-  document.getElementById('exchangeRate').value = rate;
-  document.getElementById('date').valueAsDate = new Date();
-
-  function formatKRW(num) {
-    return '₩' + Math.round(num).toLocaleString('id-ID');
-  }
-
-  function formatIDR(num) {
-    return 'Rp ' + Math.round(num).toLocaleString('id-ID');
-  }
-
-  function updateSettings() {
-    const newRate = parseFloat(document.getElementById('exchangeRate').value);
-    if (newRate > 0) {
-      rate = newRate;
-      localStorage.setItem('seoulspend_rate', rate);
-      render();
+    function formatKrw(num) {
+      return '₩ ' + Math.round(num).toLocaleString('id-ID');
     }
-  }
 
-  function setBudget() {
-    const input = prompt('Masukkan total budget liburan dalam Won (KRW):', budgetKrw);
-    if (input !== null && !isNaN(parseFloat(input)) && parseFloat(input) >= 0) {
-      budgetKrw = parseFloat(input);
-      localStorage.setItem('seoulspend_budget', budgetKrw);
-      render();
+    function formatIdr(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
     }
-  }
 
-  function addExpense(e) {
-    e.preventDefault();
-    const desc = document.getElementById('desc').value.trim();
-    const amount = parseFloat(document.getElementById('amount').value);
-    const category = document.getElementById('category').value;
-    const date = document.getElementById('date').value;
-    const payment = document.getElementById('payment').value;
-
-    if (!desc || isNaN(amount) || amount <= 0) return;
-
-    expenses.unshift({
-      id: Date.now(),
-      desc,
-      amount,
-      category,
-      date,
-      payment
-    });
-
-    localStorage.setItem('seoulspend_tx', JSON.stringify(expenses));
-    document.getElementById('desc').value = '';
-    document.getElementById('amount').value = '';
-    render();
-  }
-
-  function deleteExpense(id) {
-    expenses = expenses.filter(item => item.id !== id);
-    localStorage.setItem('seoulspend_tx', JSON.stringify(expenses));
-    render();
-  }
-
-  function clearAll() {
-    if (confirm('Hapus semua riwayat transaksi SeoulSpend?')) {
-      expenses = [];
-      localStorage.setItem('seoulspend_tx', JSON.stringify(expenses));
-      render();
-    }
-  }
-
-  function exportCSV() {
-    if (expenses.length === 0) return alert('Belum ada data untuk diexport.');
-    let csv = 'Tanggal,Keterangan,Kategori,Metode,KRW,IDR\n';
-    expenses.forEach(x => {
-      csv += `${x.date},"${x.desc}",${x.category},${x.payment},${x.amount},${Math.round(x.amount * rate)}\n`;
-    });
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = 'SeoulSpend_Korea.csv';
-    link.click();
-  }
-
-  function renderChart() {
-    const totals = {};
-    expenses.forEach(x => {
-      totals[x.category] = (totals[x.category] || 0) + x.amount;
-    });
-
-    const labels = Object.keys(totals);
-    const data = Object.values(totals);
-    const ctx = document.getElementById('categoryChart').getContext('2d');
-
-    if (chartInstance) chartInstance.destroy();
-
-    chartInstance = new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: labels.length ? labels : ['Belum ada data'],
-        datasets: [{
-          data: data.length ? data : [1],
-          backgroundColor: data.length
-            ? ['#FF6B6B', '#4ECDC4', '#FFD166', '#6C5CE7', '#A8E6CF', '#FF8B94']
-            : ['#DFE6E9'],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { position: 'right', labels: { boxWidth: 12, font: { size: 12 } } }
-        }
+    function updateRate() {
+      const val = parseFloat(document.getElementById('exchangeRate').value);
+      if (val && val > 0) {
+        rate = val;
+        localStorage.setItem('seoulspend_rate', rate);
+        renderApp();
       }
+    }
+
+    document.getElementById('expenseForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('itemName').value.trim();
+      const amount = parseFloat(document.getElementById('itemAmount').value);
+      const category = document.getElementById('itemCategory').value;
+
+      if (!name || !amount || amount <= 0) return;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+      transactions.unshift({
+        id: Date.now(),
+        name,
+        amount,
+        category,
+        date: dateStr
+      });
+
+      saveAndRender();
+      document.getElementById('expenseForm').reset();
     });
-  }
 
-  function render() {
-    const total = expenses.reduce((sum, item) => sum + item.amount, 0);
-    const rem = budgetKrw - total;
+    function deleteTx(id) {
+      transactions = transactions.filter(t => t.id !== id);
+      saveAndRender();
+    }
 
-    document.getElementById('totalKrw').textContent = formatKRW(total);
-    document.getElementById('totalIdr').textContent = formatIDR(total * rate);
+    function clearAll() {
+      if (confirm('Hapus semua riwayat pengeluaran?')) {
+        transactions = [];
+        saveAndRender();
+      }
+    }
 
-    const remEl = document.getElementById('remKrw');
-    remEl.textContent = formatKRW(rem);
-    remEl.style
+    function saveAndRender() {
+      localStorage.setItem('seoulspend_tx', JSON.stringify(transactions));
+      renderApp();
+    }
+
+    function renderChart(categoryTotals) {
+      const chartCard = document.getElementById('chartCard');
+      const labels = Object.keys(categoryTotals);
+      const data = Object.values(categoryTotals);
+
+      if (labels.length === 0) {
+        chartCard.style.display = 'none';
+        return;
+      }
+
+      chartCard.style.display = 'block';
+      const ctx = document.getElementById('categoryChart').getContext('2d');
+
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: data,
+            backgroundColor: ['#FF6B6B', '#4ECDC4', '#FFE66D', '#1A535C', '#A29BFE'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: { boxWidth: 12, font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderApp() {
+      const listEl = document.getElementById('txList');
+      const clearBtn = document.getElementById('clearAllBtn');
+      let totalKrw = 0;
+      const categoryTotals = {};
+
+      listEl.innerHTML = '';
+
+      if (transactions.length === 0) {
+        listEl.innerHTML = '<li class="empty-state">Belum ada catatan pengeluaran.<br>Mulai catat jajan atau belanjaanmu di atas!</li>';
+        clearBtn.style.display = 'none';
+      } else {
+        clearBtn.style.display = 'block';
+        transactions.forEach(tx => {
+          totalKrw += tx.amount;
+          categoryTotals[tx.category] = (categoryTotals[tx.category] || 0) + tx.amount;
+
+          const li = document.createElement('li');
+          li.className = 'tx-item';
+          li.innerHTML = `
+            <div class="tx-info">
+              <span class="tx-title">${tx.name}</span>
+              <span class="tx-meta">${tx.category} • ${tx.date}</span>
+            </div>
+            <div style="display: flex; align-items: center;">
+              <div class="tx-amount">
+                <div class="tx-krw">${formatKrw(tx.amount)}</div>
+                <div class="tx-idr">${formatIdr(tx.amount * rate)}</div>
+              </div>
+              <button class="delete-btn" onclick="deleteTx(${tx.id})" title="Hapus">✕</button>
+            </div>
+          `;
+          listEl.appendChild(li);
+        });
+      }
+
+      document.getElementById('totalKrw').textContent = formatKrw(totalKrw);
+      document.getElementById('totalIdr').textContent = formatIdr(totalKrw * rate);
+      renderChart(categoryTotals);
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
