@@ -15,6 +15,7 @@
       --text-muted: #636E72;
       --border: #DFE6E9;
       --success: #00B894;
+      --info: #0984E3;
       --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
 
@@ -77,6 +78,19 @@
       margin-bottom: 16px;
     }
 
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1rem;
+      color: var(--text);
+      margin: 0;
+    }
+
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -91,7 +105,7 @@
     }
 
     .summary-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       margin-bottom: 4px;
       text-transform: uppercase;
@@ -99,7 +113,7 @@
     }
 
     .summary-value {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -110,8 +124,8 @@
 
     .split-summary {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px dashed var(--border);
@@ -119,13 +133,13 @@
     }
 
     .split-box {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
     .split-box strong {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       color: var(--text);
       margin-top: 2px;
     }
@@ -150,10 +164,17 @@
       font-weight: 600;
     }
 
-    h2 {
-      font-size: 1rem;
-      margin-bottom: 12px;
-      color: var(--text);
+    .trend-wrapper {
+      position: relative;
+      height: 190px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      height: 200px;
+      width: 100%;
     }
 
     .form-group {
@@ -270,12 +291,6 @@
       margin-top: 8px;
     }
 
-    .chart-wrapper {
-      position: relative;
-      height: 200px;
-      width: 100%;
-    }
-
     .filter-bar {
       display: flex;
       gap: 6px;
@@ -383,9 +398,15 @@
       margin-top: 3px;
     }
 
+    .tx-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
     .tx-amount {
       text-align: right;
-      flex-shrink: 0;
+      margin-right: 4px;
     }
 
     .tx-krw {
@@ -398,18 +419,24 @@
       color: var(--text-muted);
     }
 
-    .delete-btn {
+    .icon-btn {
       background: none;
       border: none;
       color: #B2BEC3;
-      font-size: 1.1rem;
-      margin-left: 6px;
+      font-size: 1rem;
       cursor: pointer;
-      padding: 4px;
+      padding: 5px;
+      border-radius: 6px;
     }
 
-    .delete-btn:hover {
+    .icon-btn.edit:hover {
+      color: var(--info);
+      background: #EBF5FB;
+    }
+
+    .icon-btn.delete:hover {
       color: var(--primary-dark);
+      background: #FDEDEC;
     }
 
     .empty-state {
@@ -419,18 +446,20 @@
       padding: 20px 0;
     }
 
+    /* Modal Umum (Foto & Edit) */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.75);
       z-index: 999;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
+      overflow-y: auto;
     }
 
-    .modal img {
+    .modal img.full-photo {
       max-width: 100%;
       max-height: 85vh;
       border-radius: 12px;
@@ -439,8 +468,8 @@
 
     .modal-close {
       position: absolute;
-      top: 20px;
-      right: 20px;
+      top: 16px;
+      right: 16px;
       background: white;
       color: black;
       border: none;
@@ -450,6 +479,39 @@
       font-size: 1.2rem;
       font-weight: bold;
       cursor: pointer;
+      z-index: 1001;
+    }
+
+    .edit-modal-box {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .edit-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edit-close-inline {
+      background: var(--bg);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: bold;
+      cursor: pointer;
+      color: var(--text-muted);
     }
   </style>
 </head>
@@ -461,7 +523,12 @@
       <div class="sync-badge" id="syncStatus">⏳ Menghubungkan ke Cloud...</div>
     </header>
 
+    <!-- DASHBOARD & TREN PENGELUARAN (PALING ATAS) -->
     <div class="card">
+      <div class="section-header">
+        <h2>📊 Dashboard & Tren Pengeluaran</h2>
+      </div>
+
       <div class="summary-grid">
         <div class="summary-box">
           <div class="summary-label">Total Won (KRW)</div>
@@ -475,12 +542,25 @@
 
       <div class="split-summary">
         <div class="split-box">
-          <span>🟡 Duit Miye</span>
+          <span>🟡 Miye</span>
           <strong id="totalMiye">₩ 0</strong>
         </div>
         <div class="split-box">
-          <span>🔵 Duit Christ</span>
+          <span>🔵 Christ</span>
           <strong id="totalChrist">₩ 0</strong>
+        </div>
+        <div class="split-box">
+          <span>📅 Rata-rata/Hari</span>
+          <strong id="avgDaily">₩ 0</strong>
+        </div>
+      </div>
+
+      <div id="trendContainer" style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+        <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px;">
+          Tren Pengeluaran per Tanggal (KRW)
+        </div>
+        <div class="trend-wrapper">
+          <canvas id="trendChart"></canvas>
         </div>
       </div>
 
@@ -492,17 +572,26 @@
       </div>
     </div>
 
+    <!-- FORM TAMBAH PENGELUARAN -->
     <div class="card">
-      <h2>Tambah Pengeluaran</h2>
+      <div class="section-header">
+        <h2>Tambah Pengeluaran</h2>
+      </div>
       <form id="expenseForm">
         <div class="form-group">
           <label for="itemName">Keterangan / Nama Item</label>
           <input type="text" id="itemName" placeholder="Contoh: T-Money, Tteokbokki, Olive Young" required>
         </div>
 
-        <div class="form-group">
-          <label for="itemAmount">Nominal (KRW)</label>
-          <input type="number" id="itemAmount" placeholder="Contoh: 15000" min="1" required>
+        <div class="form-row">
+          <div>
+            <label for="itemAmount">Nominal (KRW)</label>
+            <input type="number" id="itemAmount" placeholder="15000" min="1" required>
+          </div>
+          <div>
+            <label for="itemDate">Tanggal Transaksi</label>
+            <input type="date" id="itemDate" required>
+          </div>
         </div>
 
         <div class="form-row">
@@ -536,13 +625,13 @@
         <div class="form-group">
           <label>Foto Struk / Barang (Opsional)</label>
           <div class="photo-upload-box" id="uploadBox">
-            <input type="file" id="itemPhoto" accept="image/*" onchange="handlePhotoSelect(event)">
-            <div class="photo-upload-label" id="uploadLabel">📷 Ketuk untuk ambil foto / pilih dari galeri</div>
+            <input type="file" id="itemPhoto" accept="image/*" onchange="handlePhotoSelect(event, 'add')">
+            <div class="photo-upload-label">📷 Ketuk untuk ambil foto / pilih dari galeri</div>
           </div>
           <div class="photo-preview-wrap" id="photoPreviewWrap">
             <img id="photoPreview" src="" alt="Preview">
             <br>
-            <button type="button" class="remove-photo-btn" onclick="clearPhoto()">Hapus Foto</button>
+            <button type="button" class="remove-photo-btn" onclick="clearPhoto('add')">Hapus Foto</button>
           </div>
         </div>
 
@@ -550,15 +639,21 @@
       </form>
     </div>
 
+    <!-- RINGKASAN KATEGORI -->
     <div class="card" id="chartCard" style="display: none;">
-      <h2>Ringkasan Kategori</h2>
+      <div class="section-header">
+        <h2>Ringkasan Kategori</h2>
+      </div>
       <div class="chart-wrapper">
         <canvas id="categoryChart"></canvas>
       </div>
     </div>
 
+    <!-- RIWAYAT TRANSAKSI -->
     <div class="card">
-      <h2>Riwayat Transaksi</h2>
+      <div class="section-header">
+        <h2>Riwayat Transaksi</h2>
+      </div>
       <div class="filter-bar">
         <button type="button" class="filter-chip active" onclick="setFilter('ALL', this)">Semua</button>
         <button type="button" class="filter-chip" onclick="setFilter('Miye', this)">🟡 Miye</button>
@@ -571,9 +666,81 @@
     </div>
   </div>
 
-  <div class="modal" id="photoModal" onclick="closeModal()">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <img id="modalImg" src="" alt="Foto Struk">
+  <!-- MODAL PRATINJAU FOTO -->
+  <div class="modal" id="photoModal" onclick="closePhotoModal()">
+    <button class="modal-close" onclick="closePhotoModal()">✕</button>
+    <img id="modalImg" class="full-photo" src="" alt="Foto Struk">
+  </div>
+
+  <!-- MODAL EDIT TRANSAKSI -->
+  <div class="modal" id="editModal">
+    <div class="edit-modal-box">
+      <div class="edit-modal-header">
+        <h2>✏️ Edit Catatan</h2>
+        <button type="button" class="edit-close-inline" onclick="closeEditModal()">✕</button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editTxId">
+        <div class="form-group">
+          <label for="editName">Keterangan / Nama Item</label>
+          <input type="text" id="editName" required>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="editAmount">Nominal (KRW)</label>
+            <input type="number" id="editAmount" min="1" required>
+          </div>
+          <div>
+            <label for="editDate">Tanggal Transaksi</label>
+            <input type="date" id="editDate" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="editOwner">Duit Siapa?</label>
+            <select id="editOwner">
+              <option value="Miye">🟡 Miye</option>
+              <option value="Christ">🔵 Christ</option>
+            </select>
+          </div>
+          <div>
+            <label for="editMethod">Metode Bayar</label>
+            <select id="editMethod">
+              <option value="Cash">💵 Cash</option>
+              <option value="Credit Card">💳 Credit Card</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editCategory">Kategori</label>
+          <select id="editCategory">
+            <option value="Makanan & Kafe">🍜 Makanan & Kafe</option>
+            <option value="Transportasi">🚇 Transportasi (T-Money/KTX)</option>
+            <option value="Belanja & Skincare">🛍️ Belanja & Skincare</option>
+            <option value="Tiket Wisata">🎟️ Tiket Wisata</option>
+            <option value="Lainnya">📦 Lainnya</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Foto Struk / Barang</label>
+          <div class="photo-upload-box" id="editUploadBox">
+            <input type="file" id="editItemPhoto" accept="image/*" onchange="handlePhotoSelect(event, 'edit')">
+            <div class="photo-upload-label">📷 Ganti / tambah foto</div>
+          </div>
+          <div class="photo-preview-wrap" id="editPhotoPreviewWrap">
+            <img id="editPhotoPreview" src="" alt="Preview">
+            <br>
+            <button type="button" class="remove-photo-btn" onclick="clearPhoto('edit')">Hapus Foto</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" id="updateBtn">Simpan Perubahan</button>
+      </form>
+    </div>
   </div>
 
   <!-- Firebase SDK (Compat v10) -->
@@ -585,18 +752,60 @@
 
     let transactions = [];
     let rate = 11.5;
-    let chartInstance = null;
-    let currentPhotoBase64 = null;
+    let catChartInstance = null;
+    let trendChartInstance = null;
+    let addPhotoBase64 = null;
+    let editPhotoBase64 = null;
     let currentFilter = 'ALL';
     let db = null;
 
     const statusEl = document.getElementById('syncStatus');
 
+    // Helper tanggal YYYY-MM-DD (waktu lokal)
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().split('T')[0];
+    }
+
+    // Konversi data lama yang belum punya dateISO (ambil dari timestamp id)
+    function normalizeDateISO(tx) {
+      if (tx.dateISO && /^\d{4}-\d{2}-\d{2}$/.test(tx.dateISO)) {
+        return tx.dateISO;
+      }
+      if (tx.id && typeof tx.id === 'number') {
+        const d = new Date(tx.id);
+        if (!isNaN(d.getTime())) {
+          const offset = d.getTimezoneOffset() * 60000;
+          return new Date(d.getTime() - offset).toISOString().split('T')[0];
+        }
+      }
+      return getTodayISO();
+    }
+
+    function formatDisplayDate(isoStr) {
+      if (!isoStr) return '';
+      const parts = isoStr.split('-');
+      if (parts.length !== 3) return isoStr;
+      const d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatShortDate(isoStr) {
+      const parts = isoStr.split('-');
+      if (parts.length !== 3) return isoStr;
+      const d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+    }
+
+    // Set default tanggal hari ini di form tambah
+    document.getElementById('itemDate').value = getTodayISO();
+
+    // Inisialisasi Firebase
     if (FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith('http')) {
       firebase.initializeApp({ databaseURL: FIREBASE_DB_URL });
       db = firebase.database();
 
-      // Pantau status koneksi
       db.ref('.info/connected').on('value', (snap) => {
         if (snap.val() === true) {
           statusEl.textContent = '🟢 Tersinkronisasi Real-Time (Miye & Christ)';
@@ -612,6 +821,7 @@
       if (localOldTx.length > 0) {
         const updates = {};
         localOldTx.forEach(tx => {
+          tx.dateISO = normalizeDateISO(tx);
           updates['transactions/' + tx.id] = tx;
         });
         if (localOldRate) updates['settings/rate'] = localOldRate;
@@ -621,18 +831,24 @@
         });
       }
 
-      // Dengarkan perubahan transaksi secara real-time di semua HP
       db.ref('transactions').on('value', (snapshot) => {
         const data = snapshot.val();
         if (data) {
-          transactions = Object.values(data).sort((a, b) => b.id - a.id);
+          transactions = Object.values(data).map(tx => ({
+            ...tx,
+            dateISO: normalizeDateISO(tx)
+          }));
+          // Urutkan berdasarkan tanggal terbaru, lalu ID terbaru
+          transactions.sort((a, b) => {
+            if (b.dateISO !== a.dateISO) return b.dateISO.localeCompare(a.dateISO);
+            return b.id - a.id;
+          });
         } else {
           transactions = [];
         }
         renderApp();
       });
 
-      // Dengarkan perubahan kurs secara real-time
       db.ref('settings/rate').on('value', (snapshot) => {
         const val = snapshot.val();
         if (val) {
@@ -643,7 +859,10 @@
       });
     } else {
       statusEl.textContent = '⚠️ URL Firebase belum dipasang di kode';
-      transactions = JSON.parse(localStorage.getItem('seoulspend_tx')) || [];
+      transactions = (JSON.parse(localStorage.getItem('seoulspend_tx')) || []).map(tx => ({
+        ...tx,
+        dateISO: normalizeDateISO(tx)
+      }));
       renderApp();
     }
 
@@ -668,7 +887,7 @@
       }
     }
 
-    function handlePhotoSelect(event) {
+    function handlePhotoSelect(event, mode) {
       const file = event.target.files[0];
       if (!file) return;
 
@@ -694,31 +913,76 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
 
-          currentPhotoBase64 = canvas.toDataURL('image/jpeg', 0.6);
-          document.getElementById('photoPreview').src = currentPhotoBase64;
-          document.getElementById('photoPreviewWrap').style.display = 'block';
-          document.getElementById('uploadBox').style.display = 'none';
+          const base64 = canvas.toDataURL('image/jpeg', 0.6);
+          if (mode === 'add') {
+            addPhotoBase64 = base64;
+            document.getElementById('photoPreview').src = base64;
+            document.getElementById('photoPreviewWrap').style.display = 'block';
+            document.getElementById('uploadBox').style.display = 'none';
+          } else {
+            editPhotoBase64 = base64;
+            document.getElementById('editPhotoPreview').src = base64;
+            document.getElementById('editPhotoPreviewWrap').style.display = 'block';
+            document.getElementById('editUploadBox').style.display = 'none';
+          }
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function clearPhoto() {
-      currentPhotoBase64 = null;
-      document.getElementById('itemPhoto').value = '';
-      document.getElementById('photoPreview').src = '';
-      document.getElementById('photoPreviewWrap').style.display = 'none';
-      document.getElementById('uploadBox').style.display = 'block';
+    function clearPhoto(mode) {
+      if (mode === 'add') {
+        addPhotoBase64 = null;
+        document.getElementById('itemPhoto').value = '';
+        document.getElementById('photoPreview').src = '';
+        document.getElementById('photoPreviewWrap').style.display = 'none';
+        document.getElementById('uploadBox').style.display = 'block';
+      } else {
+        editPhotoBase64 = null;
+        document.getElementById('editItemPhoto').value = '';
+        document.getElementById('editPhotoPreview').src = '';
+        document.getElementById('editPhotoPreviewWrap').style.display = 'none';
+        document.getElementById('editUploadBox').style.display = 'block';
+      }
     }
 
-    function openModal(src) {
+    function openPhotoModal(src) {
       document.getElementById('modalImg').src = src;
       document.getElementById('photoModal').style.display = 'flex';
     }
 
-    function closeModal() {
+    function closePhotoModal() {
       document.getElementById('photoModal').style.display = 'none';
+    }
+
+    // Buka Modal Edit Transaksi
+    function openEditModal(id) {
+      const tx = transactions.find(t => t.id === id);
+      if (!tx) return;
+
+      document.getElementById('editTxId').value = tx.id;
+      document.getElementById('editName').value = tx.name;
+      document.getElementById('editAmount').value = tx.amount;
+      document.getElementById('editDate').value = normalizeDateISO(tx);
+      document.getElementById('editOwner').value = tx.owner || 'Miye';
+      document.getElementById('editMethod').value = tx.method || 'Cash';
+      document.getElementById('editCategory').value = tx.category || 'Lainnya';
+
+      if (tx.photo) {
+        editPhotoBase64 = tx.photo;
+        document.getElementById('editPhotoPreview').src = tx.photo;
+        document.getElementById('editPhotoPreviewWrap').style.display = 'block';
+        document.getElementById('editUploadBox').style.display = 'none';
+      } else {
+        clearPhoto('edit');
+      }
+
+      document.getElementById('editModal').style.display = 'flex';
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').style.display = 'none';
     }
 
     function setFilter(filterVal, btnEl) {
@@ -728,29 +992,29 @@
       renderApp();
     }
 
+    // Submit Tambah Catatan Baru
     document.getElementById('expenseForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('itemName').value.trim();
       const amount = parseFloat(document.getElementById('itemAmount').value);
+      const dateISO = document.getElementById('itemDate').value || getTodayISO();
       const owner = document.getElementById('itemOwner').value;
       const method = document.getElementById('itemMethod').value;
       const category = document.getElementById('itemCategory').value;
 
       if (!name || !amount || amount <= 0) return;
 
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
       const newId = Date.now();
-
       const newTx = {
         id: newId,
         name,
         amount,
+        dateISO,
+        date: formatDisplayDate(dateISO),
         owner,
         method,
         category,
-        photo: currentPhotoBase64 || null,
-        date: dateStr
+        photo: addPhotoBase64 || null
       };
 
       if (db) {
@@ -761,7 +1025,8 @@
         db.ref('transactions/' + newId).set(newTx)
           .then(() => {
             document.getElementById('expenseForm').reset();
-            clearPhoto();
+            document.getElementById('itemDate').value = dateISO;
+            clearPhoto('add');
           })
           .catch((err) => {
             alert('Gagal menyimpan: ' + err.message);
@@ -774,18 +1039,73 @@
         transactions.unshift(newTx);
         localStorage.setItem('seoulspend_tx', JSON.stringify(transactions));
         document.getElementById('expenseForm').reset();
-        clearPhoto();
+        document.getElementById('itemDate').value = dateISO;
+        clearPhoto('add');
         renderApp();
       }
     });
 
-    function deleteTx(id) {
+    // Submit Edit Catatan Lama
+    document.getElementById('editForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const id = Number(document.getElementById('editTxId').value);
+      const name = document.getElementById('editName').value.trim();
+      const amount = parseFloat(document.getElementById('editAmount').value);
+      const dateISO = document.getElementById('editDate').value;
+      const owner = document.getElementById('editOwner').value;
+      const method = document.getElementById('editMethod').value;
+      const category = document.getElementById('editCategory').value;
+
+      if (!name || !amount || amount <= 0 || !dateISO) return;
+
+      const updatedTx = {
+        id,
+        name,
+        amount,
+        dateISO,
+        date: formatDisplayDate(dateISO),
+        owner,
+        method,
+        category,
+        photo: editPhotoBase64 || null
+      };
+
       if (db) {
-        db.ref('transactions/' + id).remove();
+        const btn = document.getElementById('updateBtn');
+        btn.disabled = true;
+        btn.textContent = 'Menyimpan...';
+
+        db.ref('transactions/' + id).set(updatedTx)
+          .then(() => {
+            closeEditModal();
+          })
+          .catch((err) => {
+            alert('Gagal memperbarui: ' + err.message);
+          })
+          .finally(() => {
+            btn.disabled = false;
+            btn.textContent = 'Simpan Perubahan';
+          });
       } else {
-        transactions = transactions.filter(t => t.id !== id);
-        localStorage.setItem('seoulspend_tx', JSON.stringify(transactions));
-        renderApp();
+        const idx = transactions.findIndex(t => t.id === id);
+        if (idx !== -1) {
+          transactions[idx] = updatedTx;
+          localStorage.setItem('seoulspend_tx', JSON.stringify(transactions));
+          renderApp();
+        }
+        closeEditModal();
+      }
+    });
+
+    function deleteTx(id) {
+      if (confirm('Hapus catatan ini?')) {
+        if (db) {
+          db.ref('transactions/' + id).remove();
+        } else {
+          transactions = transactions.filter(t => t.id !== id);
+          localStorage.setItem('seoulspend_tx', JSON.stringify(transactions));
+          renderApp();
+        }
       }
     }
 
@@ -801,7 +1121,77 @@
       }
     }
 
-    function renderChart(categoryTotals) {
+    // Grafik Tren Pengeluaran per Tanggal
+    function renderTrendChart(dailyTotals) {
+      const container = document.getElementById('trendContainer');
+      const sortedDates = Object.keys(dailyTotals).sort();
+
+      if (sortedDates.length === 0) {
+        container.style.display = 'none';
+        return;
+      }
+
+      container.style.display = 'block';
+      const labels = sortedDates.map(d => formatShortDate(d));
+      const values = sortedDates.map(d => dailyTotals[d]);
+
+      const ctx = document.getElementById('trendChart').getContext('2d');
+      if (trendChartInstance) {
+        trendChartInstance.destroy();
+      }
+
+      trendChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Pengeluaran (KRW)',
+            data: values,
+            borderColor: '#FF6B6B',
+            backgroundColor: 'rgba(255, 107, 107, 0.15)',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#EE5253',
+            pointRadius: 4,
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  const krw = context.parsed.y;
+                  return ' ₩ ' + Math.round(krw).toLocaleString('id-ID') + ' (Rp ' + Math.round(krw * rate).toLocaleString('id-ID') + ')';
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                font: { size: 10 },
+                callback: function(value) {
+                  return value >= 1000 ? '₩' + (value / 1000) + 'k' : '₩' + value;
+                }
+              },
+              grid: { color: '#F1F2F6' }
+            },
+            x: {
+              ticks: { font: { size: 10 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Grafik Ringkasan Kategori
+    function renderCategoryChart(categoryTotals) {
       const chartCard = document.getElementById('chartCard');
       const labels = Object.keys(categoryTotals);
       const data = Object.values(categoryTotals);
@@ -814,11 +1204,11 @@
       chartCard.style.display = 'block';
       const ctx = document.getElementById('categoryChart').getContext('2d');
 
-      if (chartInstance) {
-        chartInstance.destroy();
+      if (catChartInstance) {
+        catChartInstance.destroy();
       }
 
-      chartInstance = new Chart(ctx, {
+      catChartInstance = new Chart(ctx, {
         type: 'doughnut',
         data: {
           labels: labels,
@@ -848,6 +1238,7 @@
       let totalMiye = 0;
       let totalChrist = 0;
       const categoryTotals = {};
+      const dailyTotals = {};
 
       listEl.innerHTML = '';
 
@@ -856,7 +1247,13 @@
         if (tx.owner === 'Miye') totalMiye += tx.amount;
         if (tx.owner === 'Christ') totalChrist += tx.amount;
         categoryTotals[tx.category] = (categoryTotals[tx.category] || 0) + tx.amount;
+
+        const dKey = normalizeDateISO(tx);
+        dailyTotals[dKey] = (dailyTotals[dKey] || 0) + tx.amount;
       });
+
+      const activeDaysCount = Object.keys(dailyTotals).length;
+      const avgDailyKrw = activeDaysCount > 0 ? totalKrw / activeDaysCount : 0;
 
       const filteredTx = transactions.filter(tx => {
         if (currentFilter === 'ALL') return true;
@@ -876,7 +1273,7 @@
           li.className = 'tx-item';
 
           const photoHtml = tx.photo
-            ? `<img src="${tx.photo}" class="tx-thumb" alt="Foto" onclick="openModal('${tx.photo}')">`
+            ? `<img src="${tx.photo}" class="tx-thumb" alt="Foto" onclick="openPhotoModal('${tx.photo}')">`
             : '';
 
           const ownerBadge = tx.owner
@@ -887,6 +1284,8 @@
             ? `<span class="badge badge-method">${tx.method === 'Cash' ? '💵 Cash' : '💳 CC'}</span>`
             : '';
 
+          const displayDate = formatDisplayDate(normalizeDateISO(tx));
+
           li.innerHTML = `
             <div class="tx-left">
               ${photoHtml}
@@ -896,15 +1295,16 @@
                   ${ownerBadge}
                   ${methodBadge}
                 </div>
-                <span class="tx-meta">${tx.category} • ${tx.date}</span>
+                <span class="tx-meta">${displayDate} • ${tx.category}</span>
               </div>
             </div>
-            <div style="display: flex; align-items: center;">
+            <div class="tx-actions">
               <div class="tx-amount">
                 <div class="tx-krw">${formatKrw(tx.amount)}</div>
                 <div class="tx-idr">${formatIdr(tx.amount * rate)}</div>
               </div>
-              <button class="delete-btn" onclick="deleteTx(${tx.id})" title="Hapus">✕</button>
+              <button class="icon-btn edit" onclick="openEditModal(${tx.id})" title="Edit">✎</button>
+              <button class="icon-btn delete" onclick="deleteTx(${tx.id})" title="Hapus">✕</button>
             </div>
           `;
           listEl.appendChild(li);
@@ -915,7 +1315,10 @@
       document.getElementById('totalIdr').textContent = formatIdr(totalKrw * rate);
       document.getElementById('totalMiye').textContent = formatKrw(totalMiye);
       document.getElementById('totalChrist').textContent = formatKrw(totalChrist);
-      renderChart(categoryTotals);
+      document.getElementById('avgDaily').textContent = formatKrw(avgDailyKrw);
+
+      renderTrendChart(dailyTotals);
+      renderCategoryChart(categoryTotals);
     }
   </script>
 </body>
