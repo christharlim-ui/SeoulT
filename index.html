@@ -46,6 +46,7 @@
       box-shadow: var(--shadow);
       margin-bottom: 16px;
       text-align: center;
+      position: relative;
     }
 
     header h1 {
@@ -56,6 +57,16 @@
     header p {
       font-size: 0.85rem;
       opacity: 0.9;
+    }
+
+    .sync-badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
     }
 
     .card {
@@ -69,18 +80,18 @@
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       text-align: center;
     }
 
     .summary-box {
       background: var(--bg);
-      padding: 12px;
+      padding: 12px 8px;
       border-radius: 10px;
     }
 
     .summary-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       margin-bottom: 4px;
       text-transform: uppercase;
@@ -88,13 +99,35 @@
     }
 
     .summary-value {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .summary-value.idr {
       color: var(--primary-dark);
+    }
+
+    .split-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+    }
+
+    .split-box {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .split-box strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-top: 2px;
     }
 
     .rate-bar {
@@ -127,11 +160,19 @@
       margin-bottom: 12px;
     }
 
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     label {
       display: block;
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-bottom: 4px;
+      font-weight: 500;
     }
 
     input, select {
@@ -139,7 +180,7 @@
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       background: #fff;
       color: var(--text);
     }
@@ -147,6 +188,55 @@
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
+    }
+
+    .photo-upload-box {
+      border: 1.5px dashed var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .photo-upload-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .photo-upload-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .photo-preview-wrap {
+      display: none;
+      margin-top: 8px;
+      position: relative;
+      text-align: center;
+    }
+
+    .photo-preview-wrap img {
+      max-height: 110px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .remove-photo-btn {
+      background: var(--primary-dark);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      margin-top: 6px;
+      cursor: pointer;
     }
 
     .btn {
@@ -166,6 +256,11 @@
       background: var(--primary-dark);
     }
 
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .btn-secondary {
       background: var(--bg);
       color: var(--text-muted);
@@ -181,6 +276,31 @@
       width: 100%;
     }
 
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .filter-chip {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
     .tx-list {
       list-style: none;
     }
@@ -191,39 +311,90 @@
       align-items: center;
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
+      gap: 8px;
     }
 
     .tx-item:last-child {
       border-bottom: none;
     }
 
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tx-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .tx-info {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .tx-title {
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .tx-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .badge-miye {
+      background: #FFF3CD;
+      color: #856404;
+    }
+
+    .badge-christ {
+      background: #D1ECF1;
+      color: #0C5460;
+    }
+
+    .badge-method {
+      background: #E2E8F0;
+      color: #4A5568;
     }
 
     .tx-meta {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .tx-amount {
       text-align: right;
+      flex-shrink: 0;
     }
 
     .tx-krw {
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .tx-idr {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
     }
 
@@ -232,7 +403,7 @@
       border: none;
       color: #B2BEC3;
       font-size: 1.1rem;
-      margin-left: 10px;
+      margin-left: 6px;
       cursor: pointer;
       padding: 4px;
     }
@@ -247,6 +418,39 @@
       font-size: 0.85rem;
       padding: 20px 0;
     }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: white;
+      color: black;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -254,6 +458,7 @@
     <header>
       <h1>🇰🇷 SeoulSpend</h1>
       <p>Catatan Pengeluaran Liburan Korea</p>
+      <div class="sync-badge" id="syncStatus">⏳ Menghubungkan ke Cloud...</div>
     </header>
 
     <div class="card">
@@ -267,6 +472,18 @@
           <div class="summary-value idr" id="totalIdr">Rp 0</div>
         </div>
       </div>
+
+      <div class="split-summary">
+        <div class="split-box">
+          <span>🟡 Duit Miye</span>
+          <strong id="totalMiye">₩ 0</strong>
+        </div>
+        <div class="split-box">
+          <span>🔵 Duit Christ</span>
+          <strong id="totalChrist">₩ 0</strong>
+        </div>
+      </div>
+
       <div class="rate-bar">
         <span>Kurs 1 KRW ke IDR:</span>
         <div>
@@ -282,10 +499,29 @@
           <label for="itemName">Keterangan / Nama Item</label>
           <input type="text" id="itemName" placeholder="Contoh: T-Money, Tteokbokki, Olive Young" required>
         </div>
+
         <div class="form-group">
           <label for="itemAmount">Nominal (KRW)</label>
           <input type="number" id="itemAmount" placeholder="Contoh: 15000" min="1" required>
         </div>
+
+        <div class="form-row">
+          <div>
+            <label for="itemOwner">Duit Siapa?</label>
+            <select id="itemOwner">
+              <option value="Miye">🟡 Miye</option>
+              <option value="Christ">🔵 Christ</option>
+            </select>
+          </div>
+          <div>
+            <label for="itemMethod">Metode Bayar</label>
+            <select id="itemMethod">
+              <option value="Cash">💵 Cash</option>
+              <option value="Credit Card">💳 Credit Card</option>
+            </select>
+          </div>
+        </div>
+
         <div class="form-group">
           <label for="itemCategory">Kategori</label>
           <select id="itemCategory">
@@ -296,7 +532,21 @@
             <option value="Lainnya">📦 Lainnya</option>
           </select>
         </div>
-        <button type="submit" class="btn">+ Simpan Catatan</button>
+
+        <div class="form-group">
+          <label>Foto Struk / Barang (Opsional)</label>
+          <div class="photo-upload-box" id="uploadBox">
+            <input type="file" id="itemPhoto" accept="image/*" onchange="handlePhotoSelect(event)">
+            <div class="photo-upload-label" id="uploadLabel">📷 Ketuk untuk ambil foto / pilih dari galeri</div>
+          </div>
+          <div class="photo-preview-wrap" id="photoPreviewWrap">
+            <img id="photoPreview" src="" alt="Preview">
+            <br>
+            <button type="button" class="remove-photo-btn" onclick="clearPhoto()">Hapus Foto</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">+ Simpan Catatan</button>
       </form>
     </div>
 
@@ -309,17 +559,93 @@
 
     <div class="card">
       <h2>Riwayat Transaksi</h2>
+      <div class="filter-bar">
+        <button type="button" class="filter-chip active" onclick="setFilter('ALL', this)">Semua</button>
+        <button type="button" class="filter-chip" onclick="setFilter('Miye', this)">🟡 Miye</button>
+        <button type="button" class="filter-chip" onclick="setFilter('Christ', this)">🔵 Christ</button>
+        <button type="button" class="filter-chip" onclick="setFilter('Cash', this)">💵 Cash</button>
+        <button type="button" class="filter-chip" onclick="setFilter('Credit Card', this)">💳 Credit Card</button>
+      </div>
       <ul class="tx-list" id="txList"></ul>
       <button class="btn btn-secondary" id="clearAllBtn" onclick="clearAll()" style="display: none;">Hapus Semua Catatan</button>
     </div>
   </div>
 
-  <script>
-    let transactions = JSON.parse(localStorage.getItem('seoulspend_tx')) || [];
-    let rate = parseFloat(localStorage.getItem('seoulspend_rate')) || 11.5;
-    let chartInstance = null;
+  <div class="modal" id="photoModal" onclick="closeModal()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img id="modalImg" src="" alt="Foto Struk">
+  </div>
 
-    document.getElementById('exchangeRate').value = rate;
+  <!-- Firebase SDK (Compat v10) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    const FIREBASE_DB_URL = "https://seoulspend-1c669-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    let transactions = [];
+    let rate = 11.5;
+    let chartInstance = null;
+    let currentPhotoBase64 = null;
+    let currentFilter = 'ALL';
+    let db = null;
+
+    const statusEl = document.getElementById('syncStatus');
+
+    if (FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith('http')) {
+      firebase.initializeApp({ databaseURL: FIREBASE_DB_URL });
+      db = firebase.database();
+
+      // Pantau status koneksi
+      db.ref('.info/connected').on('value', (snap) => {
+        if (snap.val() === true) {
+          statusEl.textContent = '🟢 Tersinkronisasi Real-Time (Miye & Christ)';
+        } else {
+          statusEl.textContent = '🟡 Offline / Menghubungkan ulang...';
+        }
+      });
+
+      // Migrasi otomatis data lama dari LocalStorage jika ada
+      const localOldTx = JSON.parse(localStorage.getItem('seoulspend_tx')) || [];
+      const localOldRate = parseFloat(localStorage.getItem('seoulspend_rate'));
+
+      if (localOldTx.length > 0) {
+        const updates = {};
+        localOldTx.forEach(tx => {
+          updates['transactions/' + tx.id] = tx;
+        });
+        if (localOldRate) updates['settings/rate'] = localOldRate;
+
+        db.ref().update(updates).then(() => {
+          localStorage.removeItem('seoulspend_tx');
+        });
+      }
+
+      // Dengarkan perubahan transaksi secara real-time di semua HP
+      db.ref('transactions').on('value', (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          transactions = Object.values(data).sort((a, b) => b.id - a.id);
+        } else {
+          transactions = [];
+        }
+        renderApp();
+      });
+
+      // Dengarkan perubahan kurs secara real-time
+      db.ref('settings/rate').on('value', (snapshot) => {
+        const val = snapshot.val();
+        if (val) {
+          rate = parseFloat(val);
+          document.getElementById('exchangeRate').value = rate;
+          renderApp();
+        }
+      });
+    } else {
+      statusEl.textContent = '⚠️ URL Firebase belum dipasang di kode';
+      transactions = JSON.parse(localStorage.getItem('seoulspend_tx')) || [];
+      renderApp();
+    }
 
     function formatKrw(num) {
       return '₩ ' + Math.round(num).toLocaleString('id-ID');
@@ -333,49 +659,146 @@
       const val = parseFloat(document.getElementById('exchangeRate').value);
       if (val && val > 0) {
         rate = val;
-        localStorage.setItem('seoulspend_rate', rate);
-        renderApp();
+        if (db) {
+          db.ref('settings/rate').set(rate);
+        } else {
+          localStorage.setItem('seoulspend_rate', rate);
+          renderApp();
+        }
       }
+    }
+
+    function handlePhotoSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 500;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height && width > maxDim) {
+            height *= maxDim / width;
+            width = maxDim;
+          } else if (height > maxDim) {
+            width *= maxDim / height;
+            height = maxDim;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          currentPhotoBase64 = canvas.toDataURL('image/jpeg', 0.6);
+          document.getElementById('photoPreview').src = currentPhotoBase64;
+          document.getElementById('photoPreviewWrap').style.display = 'block';
+          document.getElementById('uploadBox').style.display = 'none';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPhoto() {
+      currentPhotoBase64 = null;
+      document.getElementById('itemPhoto').value = '';
+      document.getElementById('photoPreview').src = '';
+      document.getElementById('photoPreviewWrap').style.display = 'none';
+      document.getElementById('uploadBox').style.display = 'block';
+    }
+
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('photoModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('photoModal').style.display = 'none';
+    }
+
+    function setFilter(filterVal, btnEl) {
+      currentFilter = filterVal;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btnEl.classList.add('active');
+      renderApp();
     }
 
     document.getElementById('expenseForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('itemName').value.trim();
       const amount = parseFloat(document.getElementById('itemAmount').value);
+      const owner = document.getElementById('itemOwner').value;
+      const method = document.getElementById('itemMethod').value;
       const category = document.getElementById('itemCategory').value;
 
       if (!name || !amount || amount <= 0) return;
 
       const now = new Date();
       const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const newId = Date.now();
 
-      transactions.unshift({
-        id: Date.now(),
+      const newTx = {
+        id: newId,
         name,
         amount,
+        owner,
+        method,
         category,
+        photo: currentPhotoBase64 || null,
         date: dateStr
-      });
+      };
 
-      saveAndRender();
-      document.getElementById('expenseForm').reset();
+      if (db) {
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Menyimpan ke Cloud...';
+
+        db.ref('transactions/' + newId).set(newTx)
+          .then(() => {
+            document.getElementById('expenseForm').reset();
+            clearPhoto();
+          })
+          .catch((err) => {
+            alert('Gagal menyimpan: ' + err.message);
+          })
+          .finally(() => {
+            btn.disabled = false;
+            btn.textContent = '+ Simpan Catatan';
+          });
+      } else {
+        transactions.unshift(newTx);
+        localStorage.setItem('seoulspend_tx', JSON.stringify(transactions));
+        document.getElementById('expenseForm').reset();
+        clearPhoto();
+        renderApp();
+      }
     });
 
     function deleteTx(id) {
-      transactions = transactions.filter(t => t.id !== id);
-      saveAndRender();
-    }
-
-    function clearAll() {
-      if (confirm('Hapus semua riwayat pengeluaran?')) {
-        transactions = [];
-        saveAndRender();
+      if (db) {
+        db.ref('transactions/' + id).remove();
+      } else {
+        transactions = transactions.filter(t => t.id !== id);
+        localStorage.setItem('seoulspend_tx', JSON.stringify(transactions));
+        renderApp();
       }
     }
 
-    function saveAndRender() {
-      localStorage.setItem('seoulspend_tx', JSON.stringify(transactions));
-      renderApp();
+    function clearAll() {
+      if (confirm('Hapus semua riwayat pengeluaran di kedua HP?')) {
+        if (db) {
+          db.ref('transactions').remove();
+        } else {
+          transactions = [];
+          localStorage.setItem('seoulspend_tx', JSON.stringify(transactions));
+          renderApp();
+        }
+      }
     }
 
     function renderChart(categoryTotals) {
@@ -422,25 +845,59 @@
       const listEl = document.getElementById('txList');
       const clearBtn = document.getElementById('clearAllBtn');
       let totalKrw = 0;
+      let totalMiye = 0;
+      let totalChrist = 0;
       const categoryTotals = {};
 
       listEl.innerHTML = '';
 
+      transactions.forEach(tx => {
+        totalKrw += tx.amount;
+        if (tx.owner === 'Miye') totalMiye += tx.amount;
+        if (tx.owner === 'Christ') totalChrist += tx.amount;
+        categoryTotals[tx.category] = (categoryTotals[tx.category] || 0) + tx.amount;
+      });
+
+      const filteredTx = transactions.filter(tx => {
+        if (currentFilter === 'ALL') return true;
+        return tx.owner === currentFilter || tx.method === currentFilter;
+      });
+
       if (transactions.length === 0) {
         listEl.innerHTML = '<li class="empty-state">Belum ada catatan pengeluaran.<br>Mulai catat jajan atau belanjaanmu di atas!</li>';
         clearBtn.style.display = 'none';
+      } else if (filteredTx.length === 0) {
+        listEl.innerHTML = '<li class="empty-state">Tidak ada transaksi untuk filter ini.</li>';
+        clearBtn.style.display = 'block';
       } else {
         clearBtn.style.display = 'block';
-        transactions.forEach(tx => {
-          totalKrw += tx.amount;
-          categoryTotals[tx.category] = (categoryTotals[tx.category] || 0) + tx.amount;
-
+        filteredTx.forEach(tx => {
           const li = document.createElement('li');
           li.className = 'tx-item';
+
+          const photoHtml = tx.photo
+            ? `<img src="${tx.photo}" class="tx-thumb" alt="Foto" onclick="openModal('${tx.photo}')">`
+            : '';
+
+          const ownerBadge = tx.owner
+            ? `<span class="badge ${tx.owner === 'Miye' ? 'badge-miye' : 'badge-christ'}">${tx.owner === 'Miye' ? '🟡 Miye' : '🔵 Christ'}</span>`
+            : '';
+
+          const methodBadge = tx.method
+            ? `<span class="badge badge-method">${tx.method === 'Cash' ? '💵 Cash' : '💳 CC'}</span>`
+            : '';
+
           li.innerHTML = `
-            <div class="tx-info">
-              <span class="tx-title">${tx.name}</span>
-              <span class="tx-meta">${tx.category} • ${tx.date}</span>
+            <div class="tx-left">
+              ${photoHtml}
+              <div class="tx-info">
+                <span class="tx-title">${tx.name}</span>
+                <div class="tx-badges">
+                  ${ownerBadge}
+                  ${methodBadge}
+                </div>
+                <span class="tx-meta">${tx.category} • ${tx.date}</span>
+              </div>
             </div>
             <div style="display: flex; align-items: center;">
               <div class="tx-amount">
@@ -456,10 +913,10 @@
 
       document.getElementById('totalKrw').textContent = formatKrw(totalKrw);
       document.getElementById('totalIdr').textContent = formatIdr(totalKrw * rate);
+      document.getElementById('totalMiye').textContent = formatKrw(totalMiye);
+      document.getElementById('totalChrist').textContent = formatKrw(totalChrist);
       renderChart(categoryTotals);
     }
-
-    renderApp();
   </script>
 </body>
 </html>
