@@ -144,6 +144,16 @@
       margin-top: 2px;
     }
 
+    .method-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+    }
+
     .rate-bar {
       display: flex;
       align-items: center;
@@ -296,10 +306,11 @@
       gap: 6px;
       margin-bottom: 12px;
       overflow-x: auto;
+      padding-bottom: 4px;
     }
 
     .filter-chip {
-      padding: 5px 10px;
+      padding: 6px 12px;
       font-size: 0.75rem;
       border-radius: 20px;
       border: 1px solid var(--border);
@@ -307,6 +318,7 @@
       color: var(--text-muted);
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.2s;
     }
 
     .filter-chip.active {
@@ -314,6 +326,38 @@
       color: white;
       border-color: var(--primary);
       font-weight: 600;
+    }
+
+    .filter-result-banner {
+      display: none;
+      background: #FFF0F0;
+      border: 1px solid #FFD6D6;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .filter-result-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .filter-result-value {
+      text-align: right;
+    }
+
+    .filter-result-krw {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .filter-result-idr {
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
     .tx-list {
@@ -392,6 +436,11 @@
       color: #4A5568;
     }
 
+    .badge-qris {
+      background: #E8F8F5;
+      color: #0E6251;
+    }
+
     .tx-meta {
       font-size: 0.72rem;
       color: var(--text-muted);
@@ -446,7 +495,6 @@
       padding: 20px 0;
     }
 
-    /* Modal Umum (Foto & Edit) */
     .modal {
       display: none;
       position: fixed;
@@ -523,10 +571,10 @@
       <div class="sync-badge" id="syncStatus">⏳ Menghubungkan ke Cloud...</div>
     </header>
 
-    <!-- DASHBOARD & TREN PENGELUARAN (PALING ATAS) -->
+    <!-- DASHBOARD & TREN PENGELUARAN -->
     <div class="card">
       <div class="section-header">
-        <h2>📊 Dashboard & Tren Pengeluaran</h2>
+        <h2>📊 Dashboard & Ringkasan</h2>
       </div>
 
       <div class="summary-grid">
@@ -552,6 +600,21 @@
         <div class="split-box">
           <span>📅 Rata-rata/Hari</span>
           <strong id="avgDaily">₩ 0</strong>
+        </div>
+      </div>
+
+      <div class="method-summary">
+        <div class="split-box">
+          <span>💵 Cash</span>
+          <strong id="totalCash">₩ 0</strong>
+        </div>
+        <div class="split-box">
+          <span>💳 Credit Card</span>
+          <strong id="totalCC">₩ 0</strong>
+        </div>
+        <div class="split-box">
+          <span>📱 QRIS</span>
+          <strong id="totalQris">₩ 0</strong>
         </div>
       </div>
 
@@ -607,6 +670,7 @@
             <select id="itemMethod">
               <option value="Cash">💵 Cash</option>
               <option value="Credit Card">💳 Credit Card</option>
+              <option value="QRIS">📱 QRIS</option>
             </select>
           </div>
         </div>
@@ -660,7 +724,18 @@
         <button type="button" class="filter-chip" onclick="setFilter('Christ', this)">🔵 Christ</button>
         <button type="button" class="filter-chip" onclick="setFilter('Cash', this)">💵 Cash</button>
         <button type="button" class="filter-chip" onclick="setFilter('Credit Card', this)">💳 Credit Card</button>
+        <button type="button" class="filter-chip" onclick="setFilter('QRIS', this)">📱 QRIS</button>
       </div>
+
+      <!-- BANNER JUMLAH INSTAN SAAT FILTER DIPILIH -->
+      <div class="filter-result-banner" id="filterBanner">
+        <div class="filter-result-label" id="filterBannerLabel">Total Miye (0 transaksi)</div>
+        <div class="filter-result-value">
+          <div class="filter-result-krw" id="filterBannerKrw">₩ 0</div>
+          <div class="filter-result-idr" id="filterBannerIdr">Rp 0</div>
+        </div>
+      </div>
+
       <ul class="tx-list" id="txList"></ul>
       <button class="btn btn-secondary" id="clearAllBtn" onclick="clearAll()" style="display: none;">Hapus Semua Catatan</button>
     </div>
@@ -710,6 +785,7 @@
             <select id="editMethod">
               <option value="Cash">💵 Cash</option>
               <option value="Credit Card">💳 Credit Card</option>
+              <option value="QRIS">📱 QRIS</option>
             </select>
           </div>
         </div>
@@ -761,14 +837,12 @@
 
     const statusEl = document.getElementById('syncStatus');
 
-    // Helper tanggal YYYY-MM-DD (waktu lokal)
     function getTodayISO() {
       const now = new Date();
       const offset = now.getTimezoneOffset() * 60000;
       return new Date(now.getTime() - offset).toISOString().split('T')[0];
     }
 
-    // Konversi data lama yang belum punya dateISO (ambil dari timestamp id)
     function normalizeDateISO(tx) {
       if (tx.dateISO && /^\d{4}-\d{2}-\d{2}$/.test(tx.dateISO)) {
         return tx.dateISO;
@@ -798,10 +872,8 @@
       return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
     }
 
-    // Set default tanggal hari ini di form tambah
     document.getElementById('itemDate').value = getTodayISO();
 
-    // Inisialisasi Firebase
     if (FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith('http')) {
       firebase.initializeApp({ databaseURL: FIREBASE_DB_URL });
       db = firebase.database();
@@ -814,7 +886,6 @@
         }
       });
 
-      // Migrasi otomatis data lama dari LocalStorage jika ada
       const localOldTx = JSON.parse(localStorage.getItem('seoulspend_tx')) || [];
       const localOldRate = parseFloat(localStorage.getItem('seoulspend_rate'));
 
@@ -838,7 +909,6 @@
             ...tx,
             dateISO: normalizeDateISO(tx)
           }));
-          // Urutkan berdasarkan tanggal terbaru, lalu ID terbaru
           transactions.sort((a, b) => {
             if (b.dateISO !== a.dateISO) return b.dateISO.localeCompare(a.dateISO);
             return b.id - a.id;
@@ -956,7 +1026,6 @@
       document.getElementById('photoModal').style.display = 'none';
     }
 
-    // Buka Modal Edit Transaksi
     function openEditModal(id) {
       const tx = transactions.find(t => t.id === id);
       if (!tx) return;
@@ -992,7 +1061,6 @@
       renderApp();
     }
 
-    // Submit Tambah Catatan Baru
     document.getElementById('expenseForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('itemName').value.trim();
@@ -1045,7 +1113,6 @@
       }
     });
 
-    // Submit Edit Catatan Lama
     document.getElementById('editForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const id = Number(document.getElementById('editTxId').value);
@@ -1121,7 +1188,6 @@
       }
     }
 
-    // Grafik Tren Pengeluaran per Tanggal
     function renderTrendChart(dailyTotals) {
       const container = document.getElementById('trendContainer');
       const sortedDates = Object.keys(dailyTotals).sort();
@@ -1190,7 +1256,6 @@
       });
     }
 
-    // Grafik Ringkasan Kategori
     function renderCategoryChart(categoryTotals) {
       const chartCard = document.getElementById('chartCard');
       const labels = Object.keys(categoryTotals);
@@ -1234,9 +1299,14 @@
     function renderApp() {
       const listEl = document.getElementById('txList');
       const clearBtn = document.getElementById('clearAllBtn');
+      const filterBanner = document.getElementById('filterBanner');
+
       let totalKrw = 0;
       let totalMiye = 0;
       let totalChrist = 0;
+      let totalCash = 0;
+      let totalCC = 0;
+      let totalQris = 0;
       const categoryTotals = {};
       const dailyTotals = {};
 
@@ -1246,6 +1316,11 @@
         totalKrw += tx.amount;
         if (tx.owner === 'Miye') totalMiye += tx.amount;
         if (tx.owner === 'Christ') totalChrist += tx.amount;
+
+        if (tx.method === 'Cash') totalCash += tx.amount;
+        if (tx.method === 'Credit Card') totalCC += tx.amount;
+        if (tx.method === 'QRIS') totalQris += tx.amount;
+
         categoryTotals[tx.category] = (categoryTotals[tx.category] || 0) + tx.amount;
 
         const dKey = normalizeDateISO(tx);
@@ -1259,6 +1334,17 @@
         if (currentFilter === 'ALL') return true;
         return tx.owner === currentFilter || tx.method === currentFilter;
       });
+
+      // Tampilkan total nominal instan ketika filter dipilih
+      if (currentFilter === 'ALL') {
+        filterBanner.style.display = 'none';
+      } else {
+        const filteredSum = filteredTx.reduce((acc, item) => acc + item.amount, 0);
+        filterBanner.style.display = 'flex';
+        document.getElementById('filterBannerLabel').textContent = `Total ${currentFilter} (${filteredTx.length}x)`;
+        document.getElementById('filterBannerKrw').textContent = formatKrw(filteredSum);
+        document.getElementById('filterBannerIdr').textContent = formatIdr(filteredSum * rate);
+      }
 
       if (transactions.length === 0) {
         listEl.innerHTML = '<li class="empty-state">Belum ada catatan pengeluaran.<br>Mulai catat jajan atau belanjaanmu di atas!</li>';
@@ -1280,9 +1366,14 @@
             ? `<span class="badge ${tx.owner === 'Miye' ? 'badge-miye' : 'badge-christ'}">${tx.owner === 'Miye' ? '🟡 Miye' : '🔵 Christ'}</span>`
             : '';
 
-          const methodBadge = tx.method
-            ? `<span class="badge badge-method">${tx.method === 'Cash' ? '💵 Cash' : '💳 CC'}</span>`
-            : '';
+          let methodBadge = '';
+          if (tx.method === 'Cash') {
+            methodBadge = `<span class="badge badge-method">💵 Cash</span>`;
+          } else if (tx.method === 'Credit Card') {
+            methodBadge = `<span class="badge badge-method">💳 CC</span>`;
+          } else if (tx.method === 'QRIS') {
+            methodBadge = `<span class="badge badge-qris">📱 QRIS</span>`;
+          }
 
           const displayDate = formatDisplayDate(normalizeDateISO(tx));
 
@@ -1316,6 +1407,9 @@
       document.getElementById('totalMiye').textContent = formatKrw(totalMiye);
       document.getElementById('totalChrist').textContent = formatKrw(totalChrist);
       document.getElementById('avgDaily').textContent = formatKrw(avgDailyKrw);
+      document.getElementById('totalCash').textContent = formatKrw(totalCash);
+      document.getElementById('totalCC').textContent = formatKrw(totalCC);
+      document.getElementById('totalQris').textContent = formatKrw(totalQris);
 
       renderTrendChart(dailyTotals);
       renderCategoryChart(categoryTotals);
